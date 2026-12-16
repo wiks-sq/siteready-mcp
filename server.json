@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.wiks-sq/siteready",
+  "name": "me.marginnotes.siteready/siteready",
   "title": "SiteReady",
   "description": "Website launch audit: TLS, security headers, redirects, SPF/DKIM/DMARC, AI crawler access.",
   "version": "1.0.0",

@@ -252,7 +252,8 @@ def rpc(msg, ip, key):
 STATIC = {"/": ("index.html", "text/html; charset=utf-8"), "/favicon.svg": ("favicon.svg", "image/svg+xml"),
           "/og.png": ("og.png", "image/png"),
           "/robots.txt": ("robots.txt", "text/plain"), "/sitemap.xml": ("sitemap.xml", "application/xml"),
-          "/llms.txt": ("llms.txt", "text/plain")}
+          "/llms.txt": ("llms.txt", "text/plain"),
+          "/.well-known/mcp-registry-auth": ("mcp-registry-auth", "text/plain")}
 
 
 class Handler(BaseHTTPRequestHandler):
