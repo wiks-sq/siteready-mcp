@@ -1,0 +1,15 @@
+[Unit]
+Description=SiteReady MCP server
+After=network.target
+[Service]
+DynamicUser=yes
+StateDirectory=siteready
+WorkingDirectory=/opt/gigs/siteready
+Environment=DB=/var/lib/siteready/usage.sqlite
+EnvironmentFile=-/opt/gigs/siteready/env
+ExecStart=/usr/bin/python3 -B /opt/gigs/siteready/server.py
+Restart=always
+MemoryMax=300M
+TasksMax=80
+[Install]
+WantedBy=multi-user.target

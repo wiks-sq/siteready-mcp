@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SiteReady: website launch audit for AI assistants (MCP server)</title>
+<meta name="description" content="A free remote MCP server that lets Claude, Cursor or VS Code audit a live website: TLS, security headers, redirects, SPF/DKIM/DMARC and AI crawler access.">
+<link rel="canonical" href="https://siteready.marginnotes.me/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SiteReady: ask your AI if the site is ready to ship">
+<meta property="og:image" content="https://siteready.marginnotes.me/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://stats.marginnotes.me/script.js" data-website-id="a6396e19-621c-4fde-9de3-cf0a4b981079"></script>
+<style>
+:root{--bg:#f7f6f1;--ink:#15211c;--mute:#55625c;--line:#e1ded3;--card:#fff;--acc:#0f6b45;--term:#131c18}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header .w{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:600;color:var(--ink);text-decoration:none}
+nav a{margin-left:24px;color:var(--mute);text-decoration:none;font-size:14px;display:inline-block;padding:12px 0}
+h1,h2{font-family:Fraunces,Georgia,serif;letter-spacing:-.015em;line-height:1.12}
+h1{font-size:52px;max-width:12em}h2{font-size:30px;margin-bottom:12px}h3{font-size:16px;margin-bottom:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-top:48px;padding-bottom:88px}
+.lead{font-size:18px;color:var(--mute);margin:20px 0 28px;max-width:30em}
+.cmd{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 16px;align-items:center}
+code,pre{font:13px/1.7 ui-monospace,"JetBrains Mono",Menlo,monospace}
+.cmd code{flex:1;min-width:0;overflow-wrap:anywhere}
+button{font:600 14px Inter,system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:8px;height:44px;padding:0 18px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.term{background:var(--term);color:#dbe5df;border-radius:14px;padding:24px;box-shadow:0 24px 48px -24px rgba(16,32,24,.45);min-width:0}
+.term pre{white-space:pre-wrap}.q{color:#fff;font-weight:700}.f{color:#ff9d92}.a{color:#f5c56b}.p{color:#7be0a6}.d{color:#8fa097}
+section{border-top:1px solid var(--line);padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.card p{color:var(--mute);font-size:14px}
+.card pre{background:var(--bg);border-radius:8px;padding:12px;overflow-x:auto;margin-top:8px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,360px));gap:16px;margin-top:24px}
+.card .price{font:600 36px/1.3 Fraunces,Georgia,serif;color:var(--ink);margin:4px 0 8px}.card .price small{font:400 14px Inter,sans-serif;color:var(--mute)}
+.plans ul{list-style:none;color:var(--mute);font-size:14px;margin-bottom:20px}.plans li{padding:4px 0}
+.btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:24px;padding-bottom:56px}h1{font-size:38px}.grid,.plans{grid-template-columns:minmax(0,1fr)}nav a{margin-left:16px}section{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="w"><a class="logo" href="/"><img src="/favicon.svg" width="26" height="26" alt="SiteReady logo">SiteReady</a><nav><a href="#install">Install</a><a href="#pricing">Pricing</a></nav></div></header>
+<main>
+<div class="w hero">
+<div>
+<h1>Ask your AI if the site is ready to ship.</h1>
+<p class="lead">SiteReady is a remote MCP server. It gives your assistant live checks it can't run by itself: the certificate, headers, redirects, email spoofing records and AI crawler access. You get back a fix list in priority order.</p>
+<div class="cmd"><code id="c">claude mcp add --transport http siteready https://siteready.marginnotes.me/mcp</code><button type="button" data-umami-event="copy-install" onclick="navigator.clipboard.writeText(document.getElementById('c').textContent).then(()=>this.textContent='Copied')">Copy</button></div>
+<p class="note">Free for 20 audits a day. No account, no API key, nothing to install.</p>
+</div>
+<div class="term" role="img" aria-label="Example: an assistant audits github.com and lists one failing check and one warning">
+<pre><span class="q">&gt; Is github.com ready? Use siteready.</span>
+
+<span class="d">audit_site("github.com")</span>
+1 failing · 1 warning · 24 passing
+
+<span class="f">FAIL</span>  Permissions-Policy header is missing
+<span class="a">WARN</span>  Cookie _octo has no HttpOnly flag
+
+<span class="p">PASS</span>  Certificate trusted, 42 days left
+<span class="p">PASS</span>  TLS 1.3 and 1.2 only
+<span class="p">PASS</span>  http and www all end on one URL
+<span class="p">PASS</span>  DMARC enforcing (p=quarantine)
+<span class="p">PASS</span>  AI crawlers allowed by robots.txt
+<span class="d">Real output, shortened. 16 December 2026.</span></pre>
+</div>
+</div>
+<section><div class="w">
+<h2>Six tools, one domain argument</h2>
+<div class="grid">
+<div class="card"><h3>audit_site</h3><p>Everything below in one call, sorted so failures come first.</p></div>
+<div class="card"><h3>check_tls</h3><p>Expiry, hostname match, chain completeness, key strength and old TLS versions.</p></div>
+<div class="card"><h3>check_security_headers</h3><p>HSTS, CSP, frame protection, referrer and permissions policy, cookie flags.</p></div>
+<div class="card"><h3>check_redirects</h3><p>http to https, www variants, chains, loops, temporary redirects and the canonical tag.</p></div>
+<div class="card"><h3>check_email_auth</h3><p>SPF, DKIM and DMARC records, with what to change if mail can be spoofed.</p></div>
+<div class="card"><h3>check_ai_crawlers</h3><p>Which AI agents robots.txt blocks, plus sitemap line and llms.txt.</p></div>
+</div>
+</div></section>
+<section id="install"><div class="w">
+<h2>Add it to your client</h2>
+<div class="grid">
+<div class="card"><h3>Claude Code</h3><pre>claude mcp add --transport http \
+  siteready \
+  https://siteready.\
+marginnotes.me/mcp</pre></div>
+<div class="card"><h3>Cursor (mcp.json)</h3><pre>{"mcpServers": {"siteready": {
+  "url": "https://siteready.
+marginnotes.me/mcp"}}}</pre></div>
+<div class="card"><h3>VS Code (.vscode/mcp.json)</h3><pre>{"servers": {"siteready": {
+  "type": "http",
+  "url": "https://siteready.
+marginnotes.me/mcp"}}}</pre></div>
+</div>
+<p class="note">Claude.ai and Claude Desktop: Settings, Connectors, Add custom connector, then paste https://siteready.marginnotes.me/mcp</p>
+</div></section>
+<section id="pricing"><div class="w">
+<h2>Pricing</h2>
+<div class="plans">
+<div class="card"><h3>Free</h3><p class="price">€0</p><ul><li>20 audits per day</li><li>All six single-site tools</li></ul><a class="btn alt" href="#install" data-umami-event="free-install">Install it</a></div>
+<!--PRO--><div class="card"><h3>Pro</h3><p class="price">€12 <small>one-time</small></p><ul><li>1,000 audits per day</li><li>audit_sites: up to 10 domains per call, with a summary table</li><li>Send the key as an X-License-Key header</li></ul><a class="btn" href="BUY_URL" data-umami-event="buy-pro">Buy a Pro key</a></div><!--/PRO-->
+</div>
+</div></section>
+</main>
+<footer><div class="w">SiteReady reads only what a public visitor can see: one homepage, robots.txt, llms.txt, the TLS handshake and DNS. It refuses private addresses. We count usage with a hashed IP and do not store the domains you check. A MarginNotes project.</div></footer>
+</body>
+</html>

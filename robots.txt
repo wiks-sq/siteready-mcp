@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://siteready.marginnotes.me/sitemap.xml

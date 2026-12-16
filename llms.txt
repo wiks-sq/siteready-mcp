@@ -1,0 +1,6 @@
+# SiteReady
+
+> Remote MCP server that audits a public website: TLS, security headers, redirects, SPF/DKIM/DMARC, AI crawler access.
+
+Endpoint (streamable HTTP): https://siteready.marginnotes.me/mcp
+Free: 20 audits per day, no account.
