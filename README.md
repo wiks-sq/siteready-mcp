@@ -24,7 +24,7 @@ VS Code (`.vscode/mcp.json`): `{"servers":{"siteready":{"type":"http","url":"htt
 | `check_redirects` | http/https, www, chains, loops, canonical tag |
 | `check_email_auth` | SPF, DKIM, DMARC |
 | `check_ai_crawlers` | robots.txt rules for AI agents, sitemap, llms.txt |
-| `audit_sites` | Pro: up to 10 domains per call |
+| `audit_sites` | Pro (not on sale yet): up to 10 domains per call |
 
 Example prompt: *"Use siteready to audit example.com and write the nginx changes for every failing check."*
 

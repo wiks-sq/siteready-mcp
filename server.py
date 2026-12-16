@@ -236,7 +236,8 @@ def rpc(msg, ip, key):
     if method == "ping":
         return ok({})
     if method == "tools/list":
-        return ok({"tools": TOOLS})
+        # audit_sites is listed only once a Pro key can actually be bought.
+        return ok({"tools": [t for t in TOOLS if PRODUCT_ID or t["name"] != "audit_sites"]})
     if method == "tools/call":
         name = params.get("name")
         if name not in SINGLE and name != "audit_sites":
