@@ -1,5 +1,7 @@
 # SiteReady: website launch audit (remote MCP server)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-wiks-sq-siteready-mcp-9063221a/badge.svg)](https://www.tensorblock.co/mcp/servers/github-wiks-sq-siteready-mcp-9063221a)
+
 Ask your AI assistant whether a website is ready to ship. SiteReady runs live checks a model can't do on its own and returns a prioritized fix list.
 
 **Endpoint (streamable HTTP):** `https://siteready.marginnotes.me/mcp` · [Website](https://siteready.marginnotes.me/) · free for 20 audits a day, no account
