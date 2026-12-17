@@ -45,3 +45,7 @@ SiteReady is listed on Glama: [browse the tools, check the quality score and tes
 [![SiteReady MCP connector](https://glama.ai/mcp/connectors/me.marginnotes.siteready/siteready/badges/score.svg)](https://glama.ai/mcp/connectors/me.marginnotes.siteready/siteready)
 
 [![wiks-sq/siteready-mcp MCP server](https://glama.ai/mcp/servers/wiks-sq/siteready-mcp/badges/score.svg)](https://glama.ai/mcp/servers/wiks-sq/siteready-mcp)
+
+---
+
+Free and open source. If it saves you time, you can [buy me a coffee](https://buymeacoffee.com/wikssq) ☕
