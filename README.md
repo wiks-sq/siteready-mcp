@@ -37,3 +37,9 @@ Only public websites (private and reserved addresses are refused). Usage is coun
 Python 3 standard library plus `dig` and `openssl`: `PORT=8102 python3 server.py`.
 
 MIT license.
+
+## Try it online
+
+SiteReady is listed on Glama: [browse the tools, check the quality score and test the server in the MCP Inspector](https://glama.ai/mcp/connectors/me.marginnotes.siteready/siteready).
+
+[![SiteReady MCP connector](https://glama.ai/mcp/connectors/me.marginnotes.siteready/siteready/badges/score.svg)](https://glama.ai/mcp/connectors/me.marginnotes.siteready/siteready)
